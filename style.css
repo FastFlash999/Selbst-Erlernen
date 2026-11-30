@@ -1,0 +1,76 @@
+/* Entfernt Abstände und macht Größen leichter berechenbar. */
+* { box-sizing: border-box; }
+/* Legt Schrift, Farben und den Seitenhintergrund fest. */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #24243a;
+  background: #f5f3ff;
+}
+/* Gestaltet den einladenden Kopfbereich. */
+.kopf {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: white;
+  background: #5142a8;
+}
+/* Betont den Namen der Watchlist. */
+.marke { font-weight: bold; }
+/* Macht die Hauptüberschrift gut sichtbar. */
+h1 { margin-bottom: 0.5rem; }
+/* Begrenzt die Breite des Inhalts und zentriert ihn. */
+.inhalt {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+}
+/* Setzt etwas Abstand vor die Kartenüberschrift. */
+h2 { margin-bottom: 1rem; }
+/* Ordnet die Serienkarten mit Flexbox nebeneinander an. */
+.karten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+/* Gibt jeder Karte eine klare Fläche und gleichmäßige Breite. */
+.karte {
+  flex: 1 1 260px;
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 14px #29205a18;
+}
+/* Hebt eine Karte beim Darüberfahren leicht hervor. */
+.karte:hover { transform: translateY(-3px); }
+/* Zeigt den Serienstatus als farbiges Etikett. */
+.status {
+  display: inline-block;
+  padding: 0.35rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+/* Kennzeichnet geplante Serien in Violett. */
+.geplant { color: #49359a; background: #eee9ff; }
+/* Kennzeichnet aktuell laufende Serien in Blau. */
+.aktuell { color: #145d83; background: #e3f5ff; }
+/* Kennzeichnet bereits gesehene Serien in Grün. */
+.gesehen { color: #24633d; background: #e5f7e9; }
+/* Trennt den Serientitel sichtbar vom Status. */
+.karte h3 { margin-bottom: 0.4rem; }
+/* Zeigt Genre und Staffelzahl dezent an. */
+.details { color: #68677a; font-size: 0.9rem; }
+/* Zentriert den kurzen Abschlusstext. */
+.fuss {
+  padding: 1rem;
+  text-align: center;
+  color: #68677a;
+}
+/* Passt Abstände und Karten für schmale Handybildschirme an. */
+@media (max-width: 600px) {
+  /* Verringert den Platz im Kopfbereich auf kleinen Displays. */
+  .kopf { padding: 2rem 1rem; }
+  /* Verringert den Seitenabstand auf kleinen Displays. */
+  .inhalt { margin: 1.5rem auto; padding: 0 1rem; }
+  /* Stapelt die Serienkarten auf dem Handy untereinander. */
+  .karten { flex-direction: column; }
+}
