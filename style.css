@@ -4,7 +4,7 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  color: #24243a;
+  color: #c7c7e5;
   background: #f5f3ff;
 }
 /* Gestaltet den einladenden Kopfbereich. */
@@ -12,7 +12,7 @@ body {
   padding: 3rem 1.5rem;
   text-align: center;
   color: white;
-  background: #5142a8;
+  background: #c74949;
 }
 /* Betont den Namen der Watchlist. */
 .marke { font-weight: bold; }
@@ -58,7 +58,7 @@ h2 { margin-bottom: 1rem; }
 /* Trennt den Serientitel sichtbar vom Status. */
 .karte h3 { margin-bottom: 0.4rem; }
 /* Zeigt Genre und Staffelzahl dezent an. */
-.details { color: #68677a; font-size: 0.9rem; }
+.details { color: #4fb68d; font-size: 0.9rem; }
 /* Zentriert den kurzen Abschlusstext. */
 .fuss {
   padding: 1rem;
