@@ -32,6 +32,21 @@ h2 { margin-bottom: 1rem; }
   flex-wrap: wrap;
   gap: 1rem;
 }
+/* Gestaltet das Formular passend zu den Serienkarten. */
+.formular {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: white;
+}
+/* Ordnet die Eingabefelder nebeneinander an. */
+.formular-zeile { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+/* Macht Formularelemente auf allen Geräten gut bedienbar. */
+.formular input, .formular select, .formular textarea { display: block; width: 100%; margin-top: 0.35rem; padding: 0.65rem; }
+/* Hebt die Formularaktionen hervor. */
+.formular button, .karte button { width: fit-content; padding: 0.6rem 0.9rem; cursor: pointer; }
 /* Gibt jeder Karte eine klare Fläche und gleichmäßige Breite. */
 .karte {
   flex: 1 1 260px;
@@ -73,4 +88,6 @@ h2 { margin-bottom: 1rem; }
   .inhalt { margin: 1.5rem auto; padding: 0 1rem; }
   /* Stapelt die Serienkarten auf dem Handy untereinander. */
   .karten { flex-direction: column; }
+  /* Zeigt Formularfelder auf dem Handy untereinander an. */
+  .formular-zeile { grid-template-columns: 1fr; }
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html> <!--Damit sagst du dem Browser:„Achtung, das ist ein HTML5-Dokument.“Der Browser weiß dadurch, nach welchen Regeln er deine Webseite darstellen soll.-->
-<html lang="de"> < <!--Sprache -->
+<html lang="de"> <!-- Sprache der Seite -->
 <head> <!-- Kopfteil Infos- quasi einstellungen der Website -->
   <meta charset="UTF-8"> <!--auch angabe von sonderzeichen -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- Anpassung an verschiedene Geräte -->
@@ -16,32 +16,32 @@
 
   <main class="inhalt">
     <h2>Deine Serien</h2>
-    <section class="karten" aria-label="Serien in deiner Watchlist">
-      <article class="karte">
-        <span class="status geplant">Möchte ich sehen</span>
-        <h3>The Good Place</h3>
-        <p class="details">Comedy · 4 Staffeln</p>
-        <p>Ein überraschender Blick auf das Leben nach dem Tod – mit viel Humor.</p>
-      </article>
-
-      <article class="karte">
-        <span class="status aktuell">Schaue ich gerade</span>
-        <h3>Stranger Things</h3>
-        <p class="details">Mystery · 4 Staffeln</p>
-        <p>Eine Gruppe Freund:innen erlebt seltsame Dinge in einer kleinen Stadt.</p>
-      </article>
-
-      <article class="karte">
-        <span class="status gesehen">Schon gesehen</span>
-        <h3>Avatar: Der Herr der Elemente</h3>
-        <p class="details">Fantasy · 3 Staffeln</p>
-        <p>Ein junger Luftbändiger macht sich auf, die Welt ins Gleichgewicht zu bringen.</p>
-      </article>
+    <form class="formular" id="serien-form">
+      <h3 id="formular-titel">Serie hinzufügen</h3>
+      <input id="serien-id" type="hidden">
+      <div class="formular-zeile">
+        <label>Titel <input id="titel" required></label>
+        <label>Genre <input id="genre" required></label>
+        <label>Staffeln <input id="staffeln" type="number" min="1" required></label>
+        <label>Status
+          <select id="status">
+            <option value="geplant">Möchte ich sehen</option>
+            <option value="aktuell">Schaue ich gerade</option>
+            <option value="gesehen">Schon gesehen</option>
+          </select>
+        </label>
+      </div>
+      <label>Beschreibung <textarea id="beschreibung" required></textarea></label>
+      <button type="submit">Speichern</button>
+      <button id="abbrechen" type="button" hidden>Abbrechen</button>
+    </form>
+    <section class="karten" id="karten" aria-label="Serien in deiner Watchlist">
     </section>
   </main>
 
   <footer class="fuss">
     <p>Deine Watchlist, dein Tempo. ✨</p>
   </footer>
+  <script src="script.js"></script>
 </body>
 </html>
