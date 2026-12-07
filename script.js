@@ -1,8 +1,8 @@
 // Hält alle Watchlist-Einträge während der Nutzung im Speicher.
-const beispiele = [
-  { id: 1, titel: "The Good Place", genre: "Comedy", staffeln: 4, status: "geplant", beschreibung: "Ein überraschender Blick auf das Leben nach dem Tod – mit viel Humor." },
-  { id: 2, titel: "Stranger Things", genre: "Mystery", staffeln: 4, status: "aktuell", beschreibung: "Eine Gruppe Freund:innen erlebt seltsame Dinge in einer kleinen Stadt." },
-  { id: 3, titel: "Avatar: Der Herr der Elemente", genre: "Fantasy", staffeln: 3, status: "gesehen", beschreibung: "Ein junger Luftbändiger macht sich auf, die Welt ins Gleichgewicht zu bringen." }
+const beispiele = [ // Startliste für den ersten Besuch.
+  { id: 1, titel: "The Good Place", genre: "Comedy", staffeln: 4, status: "geplant", beschreibung: "Ein überraschender Blick auf das Leben nach dem Tod – mit viel Humor." }, // Beispielserie.
+  { id: 2, titel: "Stranger Things", genre: "Mystery", staffeln: 4, status: "aktuell", beschreibung: "Eine Gruppe Freund:innen erlebt seltsame Dinge in einer kleinen Stadt." }, // Beispielserie.
+  { id: 3, titel: "Avatar: Der Herr der Elemente", genre: "Fantasy", staffeln: 3, status: "gesehen", beschreibung: "Ein junger Luftbändiger macht sich auf, die Welt ins Gleichgewicht zu bringen." } // Beispielserie.
 ]; // Diese Beispiele erscheinen beim ersten Besuch.
 const schluessel = "meine-watchlist"; // Unter diesem Namen liegt die Liste im Browser.
 let serien = JSON.parse(localStorage.getItem(schluessel)) || beispiele; // Lädt gespeicherte Daten oder Beispiele.
@@ -40,7 +40,7 @@ formular.addEventListener("submit", event => { // Reagiert auf das Absenden des 
 karten.addEventListener("click", event => { // Reagiert auf Klicks in den Serienkarten.
   const knopf = event.target.closest("button"); if (!knopf) return; // Ignoriert Klicks außerhalb der Schaltflächen.
   const index = Number(knopf.dataset.index); const serie = serien[index]; // Findet den betroffenen Eintrag.
-  if (knopf.dataset.aktion === "löschen") serien.splice(index, 1); // Entfernt den Eintrag aus der Liste.
+  if (knopf.dataset.aktion === "löschen") { serien.splice(index, 1); if (Number(feld("serien-id").value) === serie.id) abbrechen.click(); } // Entfernt den Eintrag und beendet nötigenfalls seine Bearbeitung.
   else { // Füllt das Formular mit den Daten zum Bearbeiten.
     Object.entries(serie).forEach(([name, wert]) => { if (feld(name)) feld(name).value = wert; }); // Setzt alle passenden Felder.
     feld("serien-id").value = serie.id; feld("formular-titel").textContent = "Serie bearbeiten"; abbrechen.hidden = false; // Schaltet in den Bearbeiten-Modus.
@@ -49,3 +49,4 @@ karten.addEventListener("click", event => { // Reagiert auf Klicks in den Serien
 }); // Beendet die Kartenbehandlung.
 abbrechen.addEventListener("click", () => { formular.reset(); feld("serien-id").value = ""; feld("formular-titel").textContent = "Serie hinzufügen"; abbrechen.hidden = true; }); // Bricht die Bearbeitung ab.
 anzeigen(); // Zeigt die gespeicherte Watchlist beim Laden.
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("service-worker.js").catch(fehler => console.error("App-Installation nicht verfügbar:", fehler)); // Registriert den Offline-Service-Worker.
